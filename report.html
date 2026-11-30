@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridgeline network | Spring data health</title>
+<style>
+@page{size:A4;margin:13mm}*{box-sizing:border-box}body{font:10.5pt/1.42 Arial,sans-serif;color:#202a31;margin:0;background:#fff}
+header{border-bottom:3px solid #315b62;padding:0 0 10px;margin-bottom:12px}
+.kicker{font-size:9pt;letter-spacing:1.5px;color:#52747a;font-weight:bold;text-transform:uppercase}
+h1{font-size:25pt;line-height:1.05;margin:5px 0 6px;color:#183b43}
+.sub{color:#52636a;font-size:10pt}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.metric{background:#eef3f2;padding:10px;border-left:3px solid #527b7b}.metric b{display:block;font-size:19pt;color:#183b43}
+h2{font-size:13pt;color:#234e56;margin:14px 0 5px;border-bottom:1px solid #cbd7d5;padding-bottom:3px}
+p{margin:5px 0}.call{background:#f5f2e9;border-left:3px solid #a77b38;padding:9px 11px;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:9.3pt;margin:5px 0}td,th{padding:5px 6px;border-bottom:1px solid #d9e0df;text-align:left;vertical-align:top}th{color:#52636a}
+.small{font-size:8.5pt;color:#59676c}.tag{font-weight:bold;color:#315b62}
+footer{border-top:1px solid #ccd5d4;margin-top:10px;padding-top:6px;font-size:8pt;color:#657176}
+</style></head><body>
+<header><div class="kicker">Ridgeline community weather network · data review</div>
+<h1>Spring data: usable, with exceptions</h1>
+<div class="sub">Review window: 1 March–11 April 2025 · 8 stations · 10-minute weather records</div></header>
+<div class="grid">
+<div class="metric"><b>6 / 8</b>stations with a complete timestamp grid</div>
+<div class="metric"><b>2</b>stations needing priority follow-up: S06 and S08</div>
+</div>
+<h2>Decision for the spring summary</h2>
+<p>Use the network data with station/channel exclusions below. Do not treat every station as equally complete, and retain a record of every exclusion and correction.</p>
+<table><tr><th>Station</th><th>Recommendation</th><th>Reason / treatment</th></tr>
+<tr><td>S01, S02, S04</td><td class="tag">Use provisionally</td><td>No major timestamp gaps or duplicate timestamps found. S02 pressure after the board swap has no clear abrupt step at the logged time; retain, but note calibration uncertainty.</td></tr>
+<tr><td>S03</td><td class="tag">Use except 4 temperature points</td><td>Four isolated -40°C / 85°C spikes disagree sharply with adjacent readings. Exclude only those temperature values.</td></tr>
+<tr><td>S05</td><td class="tag">Use except humidity intervals</td><td>Humidity exceeds 100% and includes a prolonged saturated period. Exclude affected RH readings only; other channels remain usable.</td></tr>
+<tr><td>S06</td><td class="tag">Partial use</td><td>Conflicting duplicate readings on Mar24 and missing final 6 hours on Apr11. Exclude affected intervals/channels; do not average conflicting records.</td></tr>
+<tr><td>S07</td><td class="tag">Use wind with caution</td><td>Wind falls sharply after the Mar26 anemometer replacement while peer stations do not show the same sustained drop. Keep flagged values pending inspection.</td></tr>
+<tr><td>S08</td><td class="tag">Partial use</td><td>Missing records Mar16–18; exact duplicate day Apr5 can be corrected by retaining one copy.</td></tr></table>
+<h2>Where to send the technician</h2>
+<div class="call"><b>Priority visit: S08 — Plains Grange Hall.</b> First check modem/SIM registration and whether the logger is still recording locally. Then compare logger clock, stored files and website upload timestamps; confirm that the Apr5 duplicate day was not caused by a replayed upload. Finish with a test upload and record the time.</div>
+<p><b>Why S08:</b> the Mar16–18 gap aligns with the communications note, and the GPS file also has fewer hourly records than the other stations. A one-hour visit can test a clear, actionable communications pathway. <b>Second choice: S06</b>, where the battery reboot coincides with conflicting duplicate readings and a missing final interval.</p>
+<h2>Important interpretation limit</h2>
+<p>The pack README identifies the weather values as ERA5/reanalysis-derived and the station hardware/maintenance notes as fictional. These are therefore data-quality findings and scenario clues—not proof that a real physical sensor failed. Confirm against original logger files before making operational or scientific claims.</p>
+<footer>Method: timestamp completeness, duplicate comparison, physical range checks and local-neighbour checks, with maintenance notes used as context rather than proof. See flags.csv for interval-level actions.</footer>
+</body></html>

@@ -1,0 +1,6 @@
+venv/
+ridgeline_data_pack/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

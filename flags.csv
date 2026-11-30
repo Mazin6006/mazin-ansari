@@ -1,0 +1,20 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,Isolated temperature spike,exclude,"This reading differs by more than 25 C from both immediate neighbours, while the neighbours agree within 5 C."
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,Isolated temperature spike,exclude,"This reading differs by more than 25 C from both immediate neighbours, while the neighbours agree within 5 C."
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,Isolated temperature spike,exclude,"This reading differs by more than 25 C from both immediate neighbours, while the neighbours agree within 5 C."
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,Isolated temperature spike,exclude,"This reading differs by more than 25 C from both immediate neighbours, while the neighbours agree within 5 C."
+S05,rh_pct,2025-03-07 12:10,2025-03-07 12:10,Relative humidity above 100%,exclude,Values above 100% are physically invalid under the normal RH definition. Nearby abnormal readings are grouped into one interval.
+S05,rh_pct,2025-03-07 13:30,2025-03-07 15:00,Relative humidity above 100%,exclude,Values above 100% are physically invalid under the normal RH definition. Nearby abnormal readings are grouped into one interval.
+S05,rh_pct,2025-03-07 15:40,2025-03-07 17:00,Relative humidity above 100%,exclude,Values above 100% are physically invalid under the normal RH definition. Nearby abnormal readings are grouped into one interval.
+S05,rh_pct,2025-03-07 17:50,2025-03-07 21:40,Relative humidity above 100%,exclude,Values above 100% are physically invalid under the normal RH definition. Nearby abnormal readings are grouped into one interval.
+S05,rh_pct,2025-03-07 22:40,2025-03-11 00:00,Relative humidity above 100%,exclude,Values above 100% are physically invalid under the normal RH definition. Nearby abnormal readings are grouped into one interval.
+S06,ghi_wm2,2025-03-24 10:10,2025-03-24 16:00,Conflicting duplicate timestamps,exclude,Multiple different ghi_wm2 values occur at these timestamps. Source ordering is insufficient to choose one.
+S06,pressure_hpa,2025-03-24 10:10,2025-03-24 16:00,Conflicting duplicate timestamps,exclude,Multiple different pressure_hpa values occur at these timestamps. Source ordering is insufficient to choose one.
+S06,rh_pct,2025-03-24 10:10,2025-03-24 16:00,Conflicting duplicate timestamps,exclude,Multiple different rh_pct values occur at these timestamps. Source ordering is insufficient to choose one.
+S06,temp_c,2025-03-24 10:10,2025-03-24 16:00,Conflicting duplicate timestamps,exclude,Multiple different temp_c values occur at these timestamps. Source ordering is insufficient to choose one.
+S06,wind_dir_deg,2025-03-24 10:10,2025-03-24 16:00,Conflicting duplicate timestamps,exclude,Multiple different wind_dir_deg values occur at these timestamps. Source ordering is insufficient to choose one.
+S06,wind_kmh,2025-03-24 10:10,2025-03-24 16:00,Conflicting duplicate timestamps,exclude,Multiple different wind_kmh values occur at these timestamps. Source ordering is insufficient to choose one.
+S06,all,2025-04-11 18:00,2025-04-11 23:50,Missing timestamp interval,exclude,Expected records are absent. Do not interpolate without source evidence.
+S07,wind_kmh,2025-03-27 00:00,2025-04-11 23:50,Station-specific wind-speed drop,keep,Daily wind mean is less than half the peer-station median for at least three consecutive days. Retain provisionally and review.
+S08,all,2025-03-16 14:00,2025-03-18 01:30,Missing timestamp interval,exclude,Expected records are absent. Do not interpolate without source evidence.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,Exact duplicate records,correct,Identical rows share these timestamps. Retain one copy per timestamp.
